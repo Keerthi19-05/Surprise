@@ -1,0 +1,160 @@
+:root{
+  --bg1:#fff0f5;
+  --bg2:#ffe3ee;
+  --pink:#ff3d77;
+  --pink-dark:#e91e63;
+  --pink-soft:#ffd6e6;
+  --ink:#2b1e26;
+  --ink-soft:#7a6570;
+  --card:#ffffff;
+  --shadow: 0 20px 45px rgba(255,61,119,0.18);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, var(--bg2), transparent 55%),
+    radial-gradient(circle at 85% 90%, var(--pink-soft), transparent 55%),
+    var(--bg1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  overflow-x:hidden;
+  color:var(--ink);
+}
+.screen{ width:100%; max-width:640px; animation: fadeUp .5s ease both; }
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(18px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.floaters{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+.floaters span{ position:absolute; bottom:-40px; font-size:22px; opacity:.55; animation: floatUp linear infinite; }
+@keyframes floatUp{ to{ transform: translateY(-110vh) rotate(20deg); opacity:0; } }
+
+.outer-card{
+  background:var(--card);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:44px;
+  position:relative;
+  z-index:1;
+  text-align:center;
+}
+
+.back-link{
+  position:absolute;
+  top:24px; left:28px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--pink-dark);
+  text-decoration:none;
+}
+.back-link:hover{ text-decoration:underline; }
+
+.eyebrow{ font-size:20px; font-weight:800; color:var(--pink-dark); margin:24px 0 8px; }
+h1{ font-size:clamp(24px,4vw,32px); line-height:1.2; margin:0 0 34px; font-weight:800; }
+h1 .accent{color:var(--pink);}
+
+/* ---- Envelope ---- */
+.envelope{
+  position:relative;
+  width:240px;
+  height:160px;
+  margin:0 auto;
+  cursor:pointer;
+  background:linear-gradient(160deg,#ffe1ec,#ffc4d9);
+  border-radius:10px;
+  box-shadow:0 16px 30px rgba(255,61,119,.25);
+  transition:transform .15s ease;
+}
+.envelope:hover{ transform:translateY(-4px) scale(1.02); }
+.envelope .body{
+  position:absolute; inset:0;
+  border-radius:10px;
+  background:linear-gradient(160deg,#fff,#ffe1ec);
+}
+.envelope .flap{
+  position:absolute;
+  top:0; left:0; width:0; height:0;
+  border-left:120px solid transparent;
+  border-right:120px solid transparent;
+  border-top:90px solid #ff8fab;
+  border-radius:8px 8px 0 0;
+  transform-origin: top center;
+  transition:transform .5s ease;
+  z-index:2;
+}
+.envelope .heart-seal{
+  position:absolute;
+  top:64px; left:50%;
+  transform:translateX(-50%);
+  font-size:26px;
+  z-index:3;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{ transform:translateX(-50%) scale(1); }
+  50%{ transform:translateX(-50%) scale(1.15); }
+}
+.envelope.open .flap{
+  transform: rotateX(180deg);
+}
+.envelope.open .heart-seal{
+  opacity:0;
+}
+
+.tap-hint{
+  margin-top:18px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+/* ---- Letter reveal ---- */
+.letter-view{ display:none; }
+.letter-view.active{
+  display:block;
+  animation: fadeUp .5s ease both;
+}
+
+.paper{
+  background:#fffdf8;
+  border-radius:14px;
+  padding:32px 28px;
+  text-align:left;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+  border:1px solid #f3e6d8;
+  font-family:'Segoe Script','Brush Script MT', cursive;
+  margin-bottom:22px;
+}
+.salutation{
+  font-size:22px;
+  color:var(--pink-dark);
+  margin:0 0 14px;
+}
+.letter-text{
+  font-size:19px;
+  line-height:1.7;
+  color:var(--ink);
+  margin:0 0 18px;
+}
+.signature{
+  font-size:20px;
+  color:var(--pink-dark);
+  margin:0;
+  text-align:right;
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  color:#fff; border:none; padding:14px 26px; border-radius:16px;
+  font-size:15px; font-weight:700; cursor:pointer;
+  box-shadow:0 12px 24px rgba(233,30,99,.35);
+  transition:transform .15s ease;
+  font-family:'Segoe UI', system-ui, sans-serif;
+}
+.btn:hover{ transform:translateY(-2px); }

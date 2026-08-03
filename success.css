@@ -1,0 +1,130 @@
+:root{
+  --bg1:#fff0f5;
+  --bg2:#ffe3ee;
+  --pink:#ff3d77;
+  --pink-dark:#e91e63;
+  --pink-soft:#ffd6e6;
+  --ink:#2b1e26;
+  --ink-soft:#7a6570;
+  --card:#ffffff;
+  --shadow: 0 20px 45px rgba(255,61,119,0.18);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, var(--bg2), transparent 55%),
+    radial-gradient(circle at 85% 90%, var(--pink-soft), transparent 55%),
+    var(--bg1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  overflow-x:hidden;
+  color:var(--ink);
+}
+.screen{ width:100%; max-width:920px; animation: fadeUp .5s ease both; }
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(18px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.floaters{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+.floaters span{ position:absolute; bottom:-40px; font-size:22px; opacity:.55; animation: floatUp linear infinite; }
+@keyframes floatUp{ to{ transform: translateY(-110vh) rotate(20deg); opacity:0; } }
+
+.outer-card{
+  background:var(--card);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:40px 48px 48px;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+@media (max-width:720px){ .card{flex-direction:column; text-align:center;} .outer-card{padding:32px 24px;} }
+
+.col{flex:1; min-width:260px;}
+
+h1{ font-size:clamp(28px,4vw,40px); line-height:1.1; margin:0 0 16px; font-weight:800; }
+h1 .accent{color:var(--pink);}
+p.lead{ color:var(--ink-soft); font-size:16px; line-height:1.55; margin:0 0 24px; max-width:420px; }
+@media (max-width:720px){ p.lead{margin-left:auto; margin-right:auto;} }
+
+.date-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--pink-soft); color:var(--pink-dark); font-weight:700; font-size:13px;
+  padding:6px 14px; border-radius:999px; margin-bottom:14px;
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  color:#fff; border:none; padding:16px 26px; border-radius:16px;
+  font-size:16px; font-weight:700; cursor:pointer;
+  box-shadow:0 12px 24px rgba(233,30,99,.35);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 16px 30px rgba(233,30,99,.4);}
+.btn:active{transform:translateY(0);}
+.next-btn{width:auto; padding:14px 28px;}
+
+.polaroid-wrap{ display:flex; justify-content:center; }
+.polaroid{
+  background:#fff; border-radius:6px; padding:14px 14px 34px;
+  box-shadow:0 20px 40px rgba(0,0,0,.18); transform:rotate(-4deg);
+  width:min(280px, 70vw); position:relative;
+}
+.polaroid .tape{
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg);
+  width:70px; height:26px; background:rgba(255,138,178,.55); border-radius:3px;
+}
+.polaroid .photo-box{
+  background:var(--pink-soft); border-radius:2px; aspect-ratio:1/1;
+  display:flex; align-items:center; justify-content:center;
+  color:#c2477a; font-weight:700; font-size:18px; overflow:hidden;
+}
+.polaroid .photo-box img{width:100%;height:100%;object-fit:cover;display:block;}
+.polaroid .cap{
+  text-align:center; font-family:'Segoe Script','Brush Script MT', cursive;
+  font-size:18px; color:#444; margin-top:10px;
+}
+
+/* ---- Bunting flags ---- */
+.bunting{
+  display:flex; justify-content:center; gap:4px; margin-bottom:26px; flex-wrap:wrap;
+}
+.flag{
+  width:0; height:0;
+  border-left:16px solid transparent;
+  border-right:16px solid transparent;
+  border-top:26px solid var(--f);
+  border-radius:0 0 2px 2px;
+  transform-origin: top center;
+  opacity:0;
+}
+/* Phase 1: flags start merged at the center and fly out to their side */
+.flag.unfurl{
+  animation: unfurl .7s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: var(--delay);
+}
+@keyframes unfurl{
+  from{ transform: translateX(var(--offset)) scale(.2); opacity:0; }
+  to{ transform: translateX(0) scale(1); opacity:1; }
+}
+/* Phase 2: once in place, gentle continuous sway */
+.flag.sway{
+  opacity:1;
+  animation: sway 2.4s ease-in-out infinite;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-4deg);}
+  50%{transform:rotate(4deg);}
+}
